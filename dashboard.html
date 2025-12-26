@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - REELFLIX</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="alternate icon" href="assets/icons/favicon.svg">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== DASHBOARD HEADER ===== -->
+    <div class="container-custom mt-4">
+        <div class="dashboard-header-actions mb-3">
+            <a href="index.html" class="btn-hero btn-secondary-hero" style="text-decoration: none;">
+                ← Back to Home
+            </a>
+            <a href="index.html" class="btn-hero btn-secondary-hero" style="margin-left: auto; text-decoration: none;">
+                Logout
+            </a>
+        </div>
+        <h1 class="section-title mb-4">User Dashboard</h1>
+        <div class="dashboard-tabs mb-4">
+            <button class="dashboard-tab active" onclick="switchTab('read')">View Reviews</button>
+            <button class="dashboard-tab" onclick="switchTab('create')">Create Review</button>
+        </div>
+    </div>
+
+    <!-- ===== READ TAB ===== -->
+    <div id="readTab" class="dashboard-tab-content active">
+        <div class="container-custom">
+            <div class="dashboard-header mb-4">
+                <h2>All Reviews</h2>
+                <div class="dashboard-stats">
+                    <span class="stat-item">Total: <strong id="totalReviews">0</strong></span>
+                    <span class="stat-item">Movies: <strong id="totalMovies">0</strong></span>
+                    <span class="stat-item">Series: <strong id="totalSeries">0</strong></span>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section mb-4">
+                <div class="filter-group">
+                    <div class="filter-item">
+                        <label class="filter-label">Search:</label>
+                        <input type="text" id="dashboardSearch" class="filter-input" placeholder="Search by title...">
+                    </div>
+                    <div class="filter-item">
+                        <label class="filter-label">Type:</label>
+                        <select id="dashboardTypeFilter" class="filter-select">
+                            <option value="all">All Types</option>
+                            <option value="movie">Movies</option>
+                            <option value="series">TV Series</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label class="filter-label">Sort By:</label>
+                        <select id="dashboardSort" class="filter-select">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="rating-high">Highest Rating</option>
+                            <option value="rating-low">Lowest Rating</option>
+                            <option value="title">Title A-Z</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Grid -->
+            <div class="reviews-grid" id="dashboardReviewsGrid">
+                <!-- Reviews will be rendered by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CREATE TAB ===== -->
+    <div id="createTab" class="dashboard-tab-content">
+        <div class="container-custom">
+            <div class="dashboard-header mb-4">
+                <h2>Create New Review</h2>
+                <p class="text-muted">Add a new movie or series review to the collection</p>
+            </div>
+
+            <!-- Create Review Form -->
+            <div class="create-review-form">
+                <form id="createReviewForm" class="review-form">
+                    <div class="form-section">
+                        <h3 class="form-section-title">Basic Information</h3>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="reviewTitle" class="form-label">Title *</label>
+                                <input type="text" class="form-control filter-input" id="reviewTitle" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="reviewYear" class="form-label">Year *</label>
+                                <input type="number" class="form-control filter-input" id="reviewYear" min="1900" max="2030" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="reviewType" class="form-label">Type *</label>
+                                <select class="form-control filter-select" id="reviewType" required>
+                                    <option value="">Select Type</option>
+                                    <option value="movie">Movie</option>
+                                    <option value="series">TV Series</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="reviewRating" class="form-label">Overall Rating (0-10) *</label>
+                                <input type="number" class="form-control filter-input" id="reviewRating" min="0" max="10" step="0.1" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="reviewDuration" class="form-label">Duration *</label>
+                                <input type="text" class="form-control filter-input" id="reviewDuration" placeholder="e.g., 152 min or 4 Seasons" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="reviewLanguage" class="form-label">Language *</label>
+                                <input type="text" class="form-control filter-input" id="reviewLanguage" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="reviewGenre" class="form-label">Genres (comma-separated) *</label>
+                            <input type="text" class="form-control filter-input" id="reviewGenre" placeholder="e.g., Action, Drama, Thriller" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="reviewOTT" class="form-label">OTT Platforms (comma-separated)</label>
+                            <input type="text" class="form-control filter-input" id="reviewOTT" placeholder="e.g., Netflix, Prime, Hotstar">
+                        </div>
+                        <div class="mb-3">
+                            <label for="reviewPoster" class="form-label">Poster Image URL</label>
+                            <input type="url" class="form-control filter-input" id="reviewPoster" placeholder="https://...">
+                        </div>
+                        <div class="mb-3">
+                            <label for="reviewBackdrop" class="form-label">Backdrop Image URL</label>
+                            <input type="url" class="form-control filter-input" id="reviewBackdrop" placeholder="https://...">
+                        </div>
+                        <div class="mb-3">
+                            <label for="reviewTrailer" class="form-label">Trailer YouTube URL</label>
+                            <input type="url" class="form-control filter-input" id="reviewTrailer" placeholder="https://www.youtube.com/embed/...">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="form-section-title">Review Content</h3>
+                        <div class="mb-3">
+                            <label for="reviewVerdict" class="form-label">Verdict *</label>
+                            <textarea class="form-control filter-input" id="reviewVerdict" rows="3" required></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="reviewPros" class="form-label">Pros (one per line) *</label>
+                                <textarea class="form-control filter-input" id="reviewPros" rows="5" placeholder="Enter each pro on a new line" required></textarea>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="reviewCons" class="form-label">Cons (one per line)</label>
+                                <textarea class="form-control filter-input" id="reviewCons" rows="5" placeholder="Enter each con on a new line"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="form-section-title">Rating Breakdown</h3>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="ratingStory" class="form-label">Story Rating (0-10) *</label>
+                                <input type="number" class="form-control filter-input" id="ratingStory" min="0" max="10" step="0.1" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="ratingActing" class="form-label">Acting Rating (0-10) *</label>
+                                <input type="number" class="form-control filter-input" id="ratingActing" min="0" max="10" step="0.1" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="ratingDirection" class="form-label">Direction Rating (0-10) *</label>
+                                <input type="number" class="form-control filter-input" id="ratingDirection" min="0" max="10" step="0.1" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="ratingMusic" class="form-label">Music Rating (0-10) *</label>
+                                <input type="number" class="form-control filter-input" id="ratingMusic" min="0" max="10" step="0.1" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Series-specific fields -->
+                    <div class="form-section" id="seriesFields" style="display: none;">
+                        <h3 class="form-section-title">Series Information</h3>
+                        <div class="mb-3">
+                            <label for="reviewSeasons" class="form-label">Season Ratings (format: Season Number:Rating, one per line)</label>
+                            <textarea class="form-control filter-input" id="reviewSeasons" rows="5" placeholder="e.g., 1:9.0&#10;2:8.5&#10;3:8.0"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="reviewBingeMeter" class="form-label">Binge Meter</label>
+                            <select class="form-control filter-select" id="reviewBingeMeter">
+                                <option value="">Select</option>
+                                <option value="Yes">Yes</option>
+                                <option value="Maybe">Maybe</option>
+                                <option value="Skip">Skip</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-hero btn-primary-hero">Create Review</button>
+                        <button type="reset" class="btn-hero btn-secondary-hero">Reset Form</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Go to Top Button -->
+    <button id="goToTopBtn" class="go-to-top-btn" onclick="goToTop()" title="Go to top">
+        ↑
+    </button>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
+

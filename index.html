@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REELFLIX - Honest Reviews. No Hype.</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="alternate icon" href="assets/icons/favicon.svg">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#home">REELFLIX</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#reviews">Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#categories">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center">
+                    <a href="login.html" class="btn-hero btn-secondary-hero" style="margin-right: 0.75rem; padding: 0.5rem 1rem; font-size: 0.85rem; text-decoration: none;">Login</a>
+                    <a href="register.html" class="btn-hero btn-primary-hero" style="margin-right: 0.75rem; padding: 0.5rem 1rem; font-size: 0.85rem; text-decoration: none;">Register</a>
+                    <a href="dashboard.html" class="btn-hero btn-primary-hero" style="padding: 0.5rem 1rem; font-size: 0.85rem; text-decoration: none;">Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HOME SECTION ===== -->
+    <section id="home" class="page-section">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Honest Reviews. No Hype.</h1>
+                <p class="hero-subtitle">Before you press play</p>
+                <div class="hero-buttons">
+                    <button class="btn-hero btn-primary-hero" onclick="scrollToSection('reviews')">
+                        Latest Reviews
+                    </button>
+                    <button class="btn-hero btn-secondary-hero" onclick="filterTopRated()">
+                        Top Rated
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="container-custom">
+            <!-- Trending Reviews Section -->
+            <div class="section-header">
+                <h2 class="section-title">Trending Reviews</h2>
+                <a href="#reviews" class="view-all">View All →</a>
+            </div>
+            <div class="reviews-container-wrapper">
+                <button class="scroll-btn scroll-btn-left" onclick="scrollTrending('left')" aria-label="Scroll left">
+                    <span>‹</span>
+                </button>
+                <div class="reviews-container" id="trendingReviews">
+                    <!-- Cards will be rendered by JavaScript -->
+                </div>
+                <button class="scroll-btn scroll-btn-right" onclick="scrollTrending('right')" aria-label="Scroll right">
+                    <span>›</span>
+                </button>
+            </div>
+
+            <!-- Top Rated This Week Section -->
+            <div class="section-header">
+                <h2 class="section-title">Top Rated This Week</h2>
+                <a href="#reviews" class="view-all">View All →</a>
+            </div>
+            <div class="reviews-container-wrapper">
+                <button class="scroll-btn scroll-btn-left" onclick="scrollTopRated('left')" aria-label="Scroll left">
+                    <span>‹</span>
+                </button>
+                <div class="reviews-container" id="topRatedReviews">
+                    <!-- Cards will be rendered by JavaScript -->
+                </div>
+                <button class="scroll-btn scroll-btn-right" onclick="scrollTopRated('right')" aria-label="Scroll right">
+                    <span>›</span>
+                </button>
+            </div>
+
+            <!-- New on OTT Section -->
+            <div class="section-header">
+                <h2 class="section-title">New on OTT</h2>
+                <a href="#reviews" class="view-all">View All →</a>
+            </div>
+            <div class="reviews-container-wrapper">
+                <button class="scroll-btn scroll-btn-left" onclick="scrollNewOTT('left')" aria-label="Scroll left">
+                    <span>‹</span>
+                </button>
+                <div class="reviews-container" id="newOTTReviews">
+                    <!-- Cards will be rendered by JavaScript -->
+                </div>
+                <button class="scroll-btn scroll-btn-right" onclick="scrollNewOTT('right')" aria-label="Scroll right">
+                    <span>›</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== REVIEWS SECTION ===== -->
+    <section id="reviews" class="page-section">
+        <div class="container-custom">
+            <h1 class="section-title mb-4">All Reviews</h1>
+            <p id="resultsCount" class="text-muted mb-4"></p>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="filter-group">
+                    <div class="filter-item">
+                        <label class="filter-label">Genre:</label>
+                        <select id="genreFilter" class="filter-select">
+                            <option value="all">All Genres</option>
+                            <option value="Action">Action</option>
+                            <option value="Comedy">Comedy</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Sci-Fi">Sci-Fi</option>
+                            <option value="Thriller">Thriller</option>
+                            <option value="Horror">Horror</option>
+                            <option value="Crime">Crime</option>
+                            <option value="Adventure">Adventure</option>
+                            <option value="History">History</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item">
+                        <label class="filter-label">Rating:</label>
+                        <select id="ratingFilter" class="filter-select">
+                            <option value="">All Ratings</option>
+                            <option value="9.0">9.0+</option>
+                            <option value="8.0">8.0+</option>
+                            <option value="7.0">7.0+</option>
+                            <option value="6.0">6.0+</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item">
+                        <label class="filter-label">Year:</label>
+                        <select id="yearFilter" class="filter-select">
+                            <option value="all">All Years</option>
+                            <option value="2020-2024">2020-2024</option>
+                            <option value="2015-2019">2015-2019</option>
+                            <option value="2010-2014">2010-2014</option>
+                            <option value="2005-2009">2005-2009</option>
+                            <option value="2000-2004">2000-2004</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item">
+                        <label class="filter-label">Type:</label>
+                        <select id="typeFilter" class="filter-select">
+                            <option value="all">All Types</option>
+                            <option value="movie">Movies</option>
+                            <option value="series">TV Series</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Grid -->
+            <div class="reviews-grid" id="reviewsGrid">
+                <!-- Cards will be rendered by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CATEGORIES SECTION ===== -->
+    <section id="categories" class="page-section">
+        <div class="container-custom">
+            <h1 class="section-title mb-4">Browse by Category</h1>
+            <p class="text-muted mb-4">Explore movies and series by genre</p>
+
+            <div class="row g-4">
+                <!-- Action -->
+                <div class="col-md-4 col-sm-6">
+                    <div class="category-card-simple" onclick="filterByGenre('Action')">
+                        <div class="category-image" style="height: 200px; background-image: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&q=80'); background-size: cover; background-position: center; position: relative; display: flex; align-items: center; justify-content: center; border-radius: 8px; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(229, 9, 20, 0.8) 0%, rgba(244, 6, 18, 0.8) 100%);"></div>
+                            <h3 style="color: white; font-size: 4rem; z-index: 1; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">💥</h3>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-title">Action</h3>
+                            <p class="category-description">High-octane thrillers and explosive adventures</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comedy -->
+                <div class="col-md-4 col-sm-6">
+                    <div class="category-card-simple" onclick="filterByGenre('Comedy')">
+                        <div class="category-image" style="height: 200px; background-image: url('https://images.unsplash.com/photo-1534809027769-b00d750a6bac?w=800&q=80'); background-size: cover; background-position: center; position: relative; display: flex; align-items: center; justify-content: center; border-radius: 8px; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(255, 193, 7, 0.8) 0%, rgba(255, 152, 0, 0.8) 100%);"></div>
+                            <h3 style="color: white; font-size: 4rem; z-index: 1; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">😂</h3>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-title">Comedy</h3>
+                            <p class="category-description">Laugh-out-loud moments and hilarious stories</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drama -->
+                <div class="col-md-4 col-sm-6">
+                    <div class="category-card-simple" onclick="filterByGenre('Drama')">
+                        <div class="category-image" style="height: 200px; background-image: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&q=80'); background-size: cover; background-position: center; position: relative; display: flex; align-items: center; justify-content: center; border-radius: 8px; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(33, 150, 243, 0.8) 0%, rgba(25, 118, 210, 0.8) 100%);"></div>
+                            <h3 style="color: white; font-size: 4rem; z-index: 1; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">🎭</h3>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-title">Drama</h3>
+                            <p class="category-description">Emotional stories and compelling narratives</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sci-Fi -->
+                <div class="col-md-4 col-sm-6">
+                    <div class="category-card-simple" onclick="filterByGenre('Sci-Fi')">
+                        <div class="category-image" style="height: 200px; background-image: url('https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800&q=80'); background-size: cover; background-position: center; position: relative; display: flex; align-items: center; justify-content: center; border-radius: 8px; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(156, 39, 176, 0.8) 0%, rgba(123, 31, 162, 0.8) 100%);"></div>
+                            <h3 style="color: white; font-size: 4rem; z-index: 1; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">🚀</h3>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-title">Sci-Fi</h3>
+                            <p class="category-description">Futuristic worlds and mind-bending concepts</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thriller -->
+                <div class="col-md-4 col-sm-6">
+                    <div class="category-card-simple" onclick="filterByGenre('Thriller')">
+                        <div class="category-image" style="height: 200px; background-image: url('https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=800&q=80'); background-size: cover; background-position: center; position: relative; display: flex; align-items: center; justify-content: center; border-radius: 8px; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(244, 67, 54, 0.8) 0%, rgba(211, 47, 47, 0.8) 100%);"></div>
+                            <h3 style="color: white; font-size: 4rem; z-index: 1; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">🔪</h3>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-title">Thriller</h3>
+                            <p class="category-description">Edge-of-your-seat suspense and tension</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Horror -->
+                <div class="col-md-4 col-sm-6">
+                    <div class="category-card-simple" onclick="filterByGenre('Horror')">
+                        <div class="category-image" style="height: 200px; background-image: url('https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=800&q=80'); background-size: cover; background-position: center; position: relative; display: flex; align-items: center; justify-content: center; border-radius: 8px; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(33, 33, 33, 0.85) 0%, rgba(0, 0, 0, 0.85) 100%);"></div>
+                            <h3 style="color: white; font-size: 4rem; z-index: 1; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">👻</h3>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-title">Horror</h3>
+                            <p class="category-description">Spine-chilling scares and supernatural tales</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crime -->
+                <div class="col-md-4 col-sm-6">
+                    <div class="category-card-simple" onclick="filterByGenre('Crime')">
+                        <div class="category-image" style="height: 200px; background-image: url('https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=800&q=80'); background-size: cover; background-position: center; position: relative; display: flex; align-items: center; justify-content: center; border-radius: 8px; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(66, 66, 66, 0.8) 0%, rgba(33, 33, 33, 0.8) 100%);"></div>
+                            <h3 style="color: white; font-size: 4rem; z-index: 1; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">🔍</h3>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-title">Crime</h3>
+                            <p class="category-description">Mysteries, heists, and criminal investigations</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Adventure -->
+                <div class="col-md-4 col-sm-6">
+                    <div class="category-card-simple" onclick="filterByGenre('Adventure')">
+                        <div class="category-image" style="height: 200px; background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80'); background-size: cover; background-position: center; position: relative; display: flex; align-items: center; justify-content: center; border-radius: 8px; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(76, 175, 80, 0.8) 0%, rgba(56, 142, 60, 0.8) 100%);"></div>
+                            <h3 style="color: white; font-size: 4rem; z-index: 1; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">🗺️</h3>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-title">Adventure</h3>
+                            <p class="category-description">Epic journeys and exciting expeditions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History -->
+                <div class="col-md-4 col-sm-6">
+                    <div class="category-card-simple" onclick="filterByGenre('History')">
+                        <div class="category-image" style="height: 200px; background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80'); background-size: cover; background-position: center; position: relative; display: flex; align-items: center; justify-content: center; border-radius: 8px; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(121, 85, 72, 0.8) 0%, rgba(93, 64, 55, 0.8) 100%);"></div>
+                            <h3 style="color: white; font-size: 4rem; z-index: 1; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">📜</h3>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-title">History</h3>
+                            <p class="category-description">Historical dramas and period pieces</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about" class="page-section">
+        <div class="container-custom">
+            <h1 class="section-title mb-4">About REELFLIX</h1>
+
+            <div class="verdict-summary mb-4">
+                <h3>Our Mission</h3>
+                <p>REELFLIX is dedicated to providing honest, unbiased reviews of movies and TV series. We believe that every viewer deserves to know what they're getting into before they press play. No hype, no spoilers—just genuine insights to help you make informed viewing decisions.</p>
+            </div>
+
+            <div class="pros-cons-container mb-4">
+                <div class="pros-list">
+                    <h4>What We Do</h4>
+                    <ul>
+                        <li>Provide detailed reviews with ratings breakdown</li>
+                        <li>Cover both movies and TV series</li>
+                        <li>Include pros and cons for balanced perspectives</li>
+                        <li>Filter by genre, rating, year, and platform</li>
+                        <li>Offer binge-worthy recommendations for series</li>
+                    </ul>
+                </div>
+                <div class="cons-list" style="background-color: var(--bg-secondary);">
+                    <h4 style="color: var(--netflix-red);">Our Values</h4>
+                    <ul style="list-style: none;">
+                        <li style="padding-left: 0;">✓ Honesty above all</li>
+                        <li style="padding-left: 0;">✓ No paid promotions</li>
+                        <li style="padding-left: 0;">✓ Spoiler-free reviews</li>
+                        <li style="padding-left: 0;">✓ Diverse content coverage</li>
+                        <li style="padding-left: 0;">✓ User-focused experience</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="rating-breakdown">
+                <h3>How We Rate</h3>
+                <p class="mb-3">Our rating system evaluates content across four key dimensions:</p>
+                <div class="rating-item">
+                    <span class="rating-label">Story</span>
+                    <div class="rating-bar-container">
+                        <div class="rating-bar" style="width: 100%"></div>
+                    </div>
+                    <span class="rating-value">Plot & Narrative</span>
+                </div>
+                <div class="rating-item">
+                    <span class="rating-label">Acting</span>
+                    <div class="rating-bar-container">
+                        <div class="rating-bar" style="width: 100%"></div>
+                    </div>
+                    <span class="rating-value">Performances</span>
+                </div>
+                <div class="rating-item">
+                    <span class="rating-label">Direction</span>
+                    <div class="rating-bar-container">
+                        <div class="rating-bar" style="width: 100%"></div>
+                    </div>
+                    <span class="rating-value">Filmmaking Quality</span>
+                </div>
+                <div class="rating-item">
+                    <span class="rating-label">Music</span>
+                    <div class="rating-bar-container">
+                        <div class="rating-bar" style="width: 100%"></div>
+                    </div>
+                    <span class="rating-value">Score & Sound</span>
+                </div>
+            </div>
+
+            <div class="text-center mt-4 mb-4">
+                <h3 class="mb-3">Ready to Explore?</h3>
+                <button class="btn-hero btn-primary-hero" onclick="scrollToSection('reviews')">Browse All Reviews</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="page-section">
+        <div class="container-custom">
+            <h1 class="section-title mb-4">Contact Us</h1>
+            <p class="text-muted mb-4">Have questions or suggestions? We'd love to hear from you!</p>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="verdict-summary mb-4">
+                        <h3>Get in Touch</h3>
+                        <p>Whether you want to suggest a review, report an issue, or just say hello, feel free to reach out to us through the form below or via our social media channels.</p>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="rating-breakdown">
+                        <h3 class="mb-3 text-center">Send us a Message</h3>
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label for="name" class="form-label" style="color: var(--text-white);">Name</label>
+                                <input type="text" class="form-control filter-input" id="name" 
+                                       style="width: 100%;" placeholder="Your name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label" style="color: var(--text-white);">Email</label>
+                                <input type="email" class="form-control filter-input" id="email" 
+                                       style="width: 100%;" placeholder="your.email@example.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label" style="color: var(--text-white);">Subject</label>
+                                <select class="form-control filter-select" id="subject" style="width: 100%;" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="review-request">Review Request</option>
+                                    <option value="feedback">Feedback</option>
+                                    <option value="bug-report">Bug Report</option>
+                                    <option value="partnership">Partnership</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label" style="color: var(--text-white);">Message</label>
+                                <textarea class="form-control filter-input" id="message" rows="5" 
+                                          style="width: 100%; resize: vertical;" placeholder="Your message..." required></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn-hero btn-primary-hero">Send Message</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="pros-cons-container mt-4">
+                        <div class="pros-list">
+                            <h4>Other Ways to Reach Us</h4>
+                            <ul class="contact-info-list">
+                                <li>
+                                    <strong>Email:</strong> 
+                                    <a href="mailto:contact@reelflix.com" class="contact-email">contact@reelflix.com</a>
+                                </li>
+                                <li>
+                                    <strong>Social Media:</strong> 
+                                    <a href="#" class="contact-social">@reelflix</a>
+                                </li>
+                                <li>
+                                    <strong>Response Time:</strong> 
+                                    <span class="contact-time">Within 24-48 hours</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="cons-list" style="background-color: var(--bg-secondary);">
+                            <h4 style="color: var(--netflix-red);">Follow Us</h4>
+                            <ul class="social-media-list">
+                                <li>
+                                    <a href="#" class="social-link facebook">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                        </svg>
+                                        Facebook
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="social-link twitter">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                                        </svg>
+                                        Twitter
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="social-link instagram">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                        </svg>
+                                        Instagram
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="social-link youtube">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                                        </svg>
+                                        YouTube
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <div class="footer-section">
+                    <h4>REELFLIX</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Browse</h4>
+                    <ul>
+                        <li><a href="#reviews">All Reviews</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#" onclick="filterByType('movie'); return false;">Movies</a></li>
+                        <li><a href="#" onclick="filterByType('series'); return false;">TV Series</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <ul class="footer-social-links">
+                        <li>
+                            <a href="#" class="footer-social-link">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                </svg>
+                                Facebook
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                                </svg>
+                                Twitter
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                                Instagram
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-social-link">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                                </svg>
+                                YouTube
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 REELFLIX. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== REVIEW DETAILS MODAL ===== -->
+    <div id="reviewDetailsModal" class="modal">
+        <span class="modal-close" onclick="closeReviewModal()">&times;</span>
+        <div class="modal-content" style="max-height: 90vh; overflow-y: auto;">
+            <div id="reviewDetailsContent">
+                <!-- Review details will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TRAILER MODAL ===== -->
+    <div id="trailerModal" class="modal">
+        <span class="modal-close" onclick="closeTrailerModal()">&times;</span>
+        <div class="modal-content">
+            <iframe id="trailerIframe" class="modal-video" src="" frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- Go to Top Button -->
+    <button id="goToTopBtn" class="go-to-top-btn" onclick="goToTop()" title="Go to top">
+        ↑
+    </button>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+    
+    <script>
+        // Smooth scroll function
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Scroll trending reviews container
+        function scrollTrending(direction) {
+            const container = document.getElementById('trendingReviews');
+            if (!container) return;
+            
+            // Responsive scroll amount based on screen size
+            let scrollAmount = 300;
+            if (window.innerWidth <= 576) {
+                scrollAmount = 200; // Mobile
+            } else if (window.innerWidth <= 768) {
+                scrollAmount = 250; // Tablet
+            }
+            
+            const currentScroll = container.scrollLeft;
+            
+            if (direction === 'left') {
+                container.scrollTo({
+                    left: Math.max(0, currentScroll - scrollAmount),
+                    behavior: 'smooth'
+                });
+            } else if (direction === 'right') {
+                const maxScroll = container.scrollWidth - container.clientWidth;
+                container.scrollTo({
+                    left: Math.min(maxScroll, currentScroll + scrollAmount),
+                    behavior: 'smooth'
+                });
+            }
+            
+            // Update button visibility after a short delay
+            setTimeout(() => {
+                updateScrollButtons();
+            }, 300);
+        }
+
+        // Update scroll button visibility based on scroll position
+        function updateScrollButtons() {
+            const container = document.getElementById('trendingReviews');
+            if (!container) return;
+            
+            const leftBtn = document.querySelector('.scroll-btn-left');
+            const rightBtn = document.querySelector('.scroll-btn-right');
+            
+            if (!leftBtn || !rightBtn) return;
+            
+            // Show/hide left button
+            if (container.scrollLeft <= 0) {
+                leftBtn.style.opacity = '0.3';
+                leftBtn.style.pointerEvents = 'none';
+            } else {
+                leftBtn.style.opacity = '1';
+                leftBtn.style.pointerEvents = 'auto';
+            }
+            
+            // Show/hide right button
+            const maxScroll = container.scrollWidth - container.clientWidth;
+            if (container.scrollLeft >= maxScroll - 10) {
+                rightBtn.style.opacity = '0.3';
+                rightBtn.style.pointerEvents = 'none';
+            } else {
+                rightBtn.style.opacity = '1';
+                rightBtn.style.pointerEvents = 'auto';
+            }
+        }
+
+        // Scroll top rated reviews container
+        function scrollTopRated(direction) {
+            const container = document.getElementById('topRatedReviews');
+            if (!container) return;
+            
+            let scrollAmount = 300;
+            if (window.innerWidth <= 576) {
+                scrollAmount = 200;
+            } else if (window.innerWidth <= 768) {
+                scrollAmount = 250;
+            }
+            
+            const currentScroll = container.scrollLeft;
+            
+            if (direction === 'left') {
+                container.scrollTo({
+                    left: Math.max(0, currentScroll - scrollAmount),
+                    behavior: 'smooth'
+                });
+            } else if (direction === 'right') {
+                const maxScroll = container.scrollWidth - container.clientWidth;
+                container.scrollTo({
+                    left: Math.min(maxScroll, currentScroll + scrollAmount),
+                    behavior: 'smooth'
+                });
+            }
+            
+            setTimeout(() => {
+                updateTopRatedButtons();
+            }, 300);
+        }
+
+        // Update top rated scroll button visibility
+        function updateTopRatedButtons() {
+            const container = document.getElementById('topRatedReviews');
+            if (!container) return;
+            
+            const wrapper = container.closest('.reviews-container-wrapper');
+            if (!wrapper) return;
+            
+            const leftBtn = wrapper.querySelector('.scroll-btn-left');
+            const rightBtn = wrapper.querySelector('.scroll-btn-right');
+            
+            if (!leftBtn || !rightBtn) return;
+            
+            if (container.scrollLeft <= 0) {
+                leftBtn.style.opacity = '0.3';
+                leftBtn.style.pointerEvents = 'none';
+            } else {
+                leftBtn.style.opacity = '1';
+                leftBtn.style.pointerEvents = 'auto';
+            }
+            
+            const maxScroll = container.scrollWidth - container.clientWidth;
+            if (container.scrollLeft >= maxScroll - 10) {
+                rightBtn.style.opacity = '0.3';
+                rightBtn.style.pointerEvents = 'none';
+            } else {
+                rightBtn.style.opacity = '1';
+                rightBtn.style.pointerEvents = 'auto';
+            }
+        }
+
+        // Scroll new OTT reviews container
+        function scrollNewOTT(direction) {
+            const container = document.getElementById('newOTTReviews');
+            if (!container) return;
+            
+            let scrollAmount = 300;
+            if (window.innerWidth <= 576) {
+                scrollAmount = 200;
+            } else if (window.innerWidth <= 768) {
+                scrollAmount = 250;
+            }
+            
+            const currentScroll = container.scrollLeft;
+            
+            if (direction === 'left') {
+                container.scrollTo({
+                    left: Math.max(0, currentScroll - scrollAmount),
+                    behavior: 'smooth'
+                });
+            } else if (direction === 'right') {
+                const maxScroll = container.scrollWidth - container.clientWidth;
+                container.scrollTo({
+                    left: Math.min(maxScroll, currentScroll + scrollAmount),
+                    behavior: 'smooth'
+                });
+            }
+            
+            setTimeout(() => {
+                updateNewOTTButtons();
+            }, 300);
+        }
+
+        // Update new OTT scroll button visibility
+        function updateNewOTTButtons() {
+            const container = document.getElementById('newOTTReviews');
+            if (!container) return;
+            
+            const wrapper = container.closest('.reviews-container-wrapper');
+            if (!wrapper) return;
+            
+            const leftBtn = wrapper.querySelector('.scroll-btn-left');
+            const rightBtn = wrapper.querySelector('.scroll-btn-right');
+            
+            if (!leftBtn || !rightBtn) return;
+            
+            if (container.scrollLeft <= 0) {
+                leftBtn.style.opacity = '0.3';
+                leftBtn.style.pointerEvents = 'none';
+            } else {
+                leftBtn.style.opacity = '1';
+                leftBtn.style.pointerEvents = 'auto';
+            }
+            
+            const maxScroll = container.scrollWidth - container.clientWidth;
+            if (container.scrollLeft >= maxScroll - 10) {
+                rightBtn.style.opacity = '0.3';
+                rightBtn.style.pointerEvents = 'none';
+            } else {
+                rightBtn.style.opacity = '1';
+                rightBtn.style.pointerEvents = 'auto';
+            }
+        }
+
+        // Initialize scroll buttons on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Trending Reviews
+            const trendingContainer = document.getElementById('trendingReviews');
+            if (trendingContainer) {
+                setTimeout(() => {
+                    updateScrollButtons();
+                }, 500);
+                trendingContainer.addEventListener('scroll', updateScrollButtons);
+                window.addEventListener('resize', updateScrollButtons);
+            }
+            
+            // Top Rated Reviews
+            const topRatedContainer = document.getElementById('topRatedReviews');
+            if (topRatedContainer) {
+                setTimeout(() => {
+                    updateTopRatedButtons();
+                }, 500);
+                topRatedContainer.addEventListener('scroll', updateTopRatedButtons);
+                window.addEventListener('resize', updateTopRatedButtons);
+            }
+            
+            // New OTT Reviews
+            const newOTTContainer = document.getElementById('newOTTReviews');
+            if (newOTTContainer) {
+                setTimeout(() => {
+                    updateNewOTTButtons();
+                }, 500);
+                newOTTContainer.addEventListener('scroll', updateNewOTTButtons);
+                window.addEventListener('resize', updateNewOTTButtons);
+            }
+        });
+
+        // Filter by genre
+        function filterByGenre(genre) {
+            const genreFilter = document.getElementById('genreFilter');
+            if (genreFilter) {
+                genreFilter.value = genre;
+                genreFilter.dispatchEvent(new Event('change'));
+                scrollToSection('reviews');
+            }
+        }
+
+        // Filter by type
+        function filterByType(type) {
+            const typeFilter = document.getElementById('typeFilter');
+            if (typeFilter) {
+                typeFilter.value = type;
+                typeFilter.dispatchEvent(new Event('change'));
+                scrollToSection('reviews');
+            }
+        }
+
+        // Filter top rated
+        function filterTopRated() {
+            const ratingFilter = document.getElementById('ratingFilter');
+            if (ratingFilter) {
+                ratingFilter.value = '8.0';
+                ratingFilter.dispatchEvent(new Event('change'));
+                scrollToSection('reviews');
+            }
+        }
+
+        // Update active nav link on scroll
+        window.addEventListener('scroll', () => {
+            const sections = ['home', 'reviews', 'categories', 'about', 'contact'];
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (element) {
+                    const rect = element.getBoundingClientRect();
+                    if (rect.top <= 100 && rect.bottom >= 100) {
+                        current = section;
+                    }
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Handle contact form
+        document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            e.target.reset();
+        });
+
+        // Handle navbar clicks
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                scrollToSection(targetId);
+                
+                // Close mobile menu
+                const navbarCollapse = document.querySelector('.navbar-collapse');
+                if (navbarCollapse.classList.contains('show')) {
+                    navbarCollapse.classList.remove('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
